@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=完美抓取5.05
+Comment=全球校园AI算法精英大赛一键开赛(精简五页签): API应答发题→循环状态机(红蓝镜像+正交拼接)→Eye-in-Hand视觉伺服+真值锚定+五道闸防虚空抓取→送A/B/C区→空手回家 (页签: 仿真/Nav2+SLAM+RViz面子/Foxglove桥/API应答/主控台; 视觉+状态发布后台静默)
+Exec=/home/ros/Desktop/robot_auto/perfect_grasp_v5.05.sh
+Icon=applications-engineering
+Terminal=true
+Categories=Development;Robotics;

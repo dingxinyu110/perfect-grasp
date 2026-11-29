@@ -1,0 +1,75 @@
+# ============================================================
+# slam_toolbox 参数 (峻峻7.0 · 手动遥控建图专用)
+# ------------------------------------------------------------
+# 设计目标: 防漂移 / 强降噪 / 零重影
+#   1) 限制最大建图范围   —— 砍掉远端噪声(重影元凶)
+#   2) 提高位姿更新阈值   —— 静止/微动抖动不再累积进图
+#   3) 收紧匹配误差容忍   —— 差匹配宁可丢弃, 绝不硬拼
+#   4) 回环检测从严       —— 方差减半, 响应门槛上调, 防错误回环拉歪全图
+# 机器人: OriginBot + 6轴机械臂 | 雷达: 360°/10Hz/0.39~30m, laser_link
+# 手动遥控建议: 慢速直线 + 小角度转向, 遇重影请放慢速度原地少转
+# ============================================================
+slam_toolbox:
+  ros__parameters:
+    # ---------- 求解器 (Ceres 全局位姿图优化) ----------
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_strategy: TRADITIONAL_DOGLEG
+    ceres_loss_function: HuberLoss        # 7.0: 抗离群点损失, 噪声匹配不拖歪位姿图
+
+    # ---------- 坐标系 / 话题 (与现有TF树严格一致) ----------
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_footprint
+    scan_topic: /scan
+    use_sim_time: true
+
+    # ---------- 模式 ----------
+    mode: mapping
+    use_map_saver: true
+    map_file_name: my_new_map_7.0
+
+    # ---------- 雷达量程 [核心降噪①: 限制最大建图范围] ----------
+    # 物理上限30m, 但>12m的远端回波是重影/拖尾主要来源, 直接砍掉
+    max_laser_range: 12.0
+    minimum_time_interval: 0.5            # 扫描节流加倍(0.35→0.5), 高速旋转时拒收模糊帧
+    throttle_scans: 1
+    scan_buffer_size: 10
+    scan_buffer_maximum_scan_distance: 10.0
+
+    # ---------- 位姿更新阈值 [核心降噪②: 提高更新阈值] ----------
+    map_update_interval: 3.0              # 地图发布间隔(2.0→3.0), 界面更稳
+    resolution: 0.05
+    minimum_travel_distance: 0.2          # 平移阈值翻倍(0.1→0.2): 走够20cm才采新帧
+    minimum_travel_heading: 0.17          # 转向阈值(0.1→0.17≈10°): 转够10°才采新帧
+
+    # ---------- 帧间匹配 [核心降噪③: 收紧匹配误差] ----------
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_angle_penalty: 0.9
+    minimum_distance_penalty: 0.5
+    use_response_expansion: true
+    link_match_minimum_response_fine: 0.35  # 精配准响应门槛(0.1→0.35): 差匹配直接丢弃
+    link_scan_maximum_distance: 1.0         # 帧间关联半径收紧(1.5→1.0), 防误关联
+
+    # 精配准搜索窗口 (显式锁定, 小窗口高分辨率 =  sharper 匹配)
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1
+
+    # ---------- 回环检测 [核心降噪④: 从严, 降低允许的匹配误差] ----------
+    do_loop_closing: true
+    loop_search_maximum_distance: 3.0
+    loop_match_minimum_chain_size: 12       # 链长门槛(10→12): 更充分的连续证据才准回环
+    loop_match_maximum_variance_coarse: 1.5 # 粗匹配方差上限砍半(3.0→1.5): 不确定的回环坚决不要
+    loop_match_minimum_response_coarse: 0.5 # 粗响应门槛(0.35→0.5)
+    loop_match_minimum_response_fine: 0.6   # 精响应门槛(0.45→0.6)
+
+    # ---------- TF ----------
+    transform_publish_period: 0.05
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+    stack_size_to_use: 40000000
+    enable_interactive_mode: false

@@ -1,0 +1,135 @@
+{
+  "configById": {
+    "RawMessages!taskinfo": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/task_info",
+      "fontSize": 13,
+      "foxglovePanelTitle": "题目+解析JSON卡片"
+    },
+    "RawMessages!progress": {
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "",
+      "showFullMessageForDiff": false,
+      "topicPath": "/task_progress",
+      "fontSize": 14,
+      "foxglovePanelTitle": "任务进度(状态机)"
+    },
+    "Image!frontcam": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [0, 0, 0],
+        "targetOffset": [0, 0, 0],
+        "targetOrientation": [0, 0, 0, 1],
+        "thetaOffset": 45,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "imageMode": {
+        "imageTopic": "/camera/image_raw",
+        "calibrationTopic": "",
+        "synchronize": false,
+        "rotation": 0
+      },
+      "foxglovePanelTitle": "前视相机"
+    },
+    "Image!wristcam": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [0, 0, 0],
+        "targetOffset": [0, 0, 0],
+        "targetOrientation": [0, 0, 0, 1],
+        "thetaOffset": 45,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "imageMode": {
+        "imageTopic": "/camera_rgbd/camera_rgbd/image_raw",
+        "calibrationTopic": "",
+        "synchronize": false,
+        "rotation": 0
+      },
+      "foxglovePanelTitle": "腕部RGBD相机"
+    },
+    "3D!scene": {
+      "cameraState": {
+        "distance": 18,
+        "perspective": true,
+        "phi": 55,
+        "target": [0, -5, 0],
+        "targetOffset": [0, 0, 0],
+        "targetOrientation": [0, 0, 0, 1],
+        "thetaOffset": 45,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {
+        "transforms": { "showLabel": false },
+        "topicMarkers": {}
+      },
+      "transforms": {},
+      "topics": {
+        "/scan": { "visible": true },
+        "/model_states": { "visible": false }
+      },
+      "layers": {
+        "grid": { "layerId": "foxglove.Grid", "visible": true, "frameLocked": true }
+      },
+      "publish": {
+        "type": "pose",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "foxglovePanelTitle": "3D场景(地图/雷达/模型)"
+    }
+  },
+  "globalVariables": { "globalVariable": 0 },
+  "userNodes": {},
+  "playbackConfig": { "speed": 1 },
+  "layout": {
+    "first": {
+      "first": {
+        "first": "RawMessages!taskinfo",
+        "second": "RawMessages!progress",
+        "direction": "column",
+        "splitPercentage": 50
+      },
+      "second": "3D!scene",
+      "direction": "row",
+      "splitPercentage": 32
+    },
+    "second": {
+      "first": "Image!frontcam",
+      "second": "Image!wristcam",
+      "direction": "row",
+      "splitPercentage": 50
+    },
+    "direction": "column",
+    "splitPercentage": 58
+  }
+}

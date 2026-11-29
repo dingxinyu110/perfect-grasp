@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.bag
+*.db3
+build/
+install/
+log/
+.env
+src/*.mov
